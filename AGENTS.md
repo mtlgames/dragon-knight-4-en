@@ -9,7 +9,7 @@ Once per clone: `git config core.hooksPath tools/hooks` (pre-commit runs the che
 - Smoke:    `python -X utf8 $SKILL/scripts/emu.py build/dk4_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 $SKILL/scripts/emu.py build/dk4_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 900 --sheet` (scenes: `tools/debug/scenes.lua`; never ask the user to play to a scene)
 - Release:  `python -X utf8 tools/release.py` (patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 - Tour:     `python -X utf8 tools/debug/regen.py build/dk4_en.sfc --frames 18000 --no-state --out work/qa/tour
   --script tools/lua/jpdraw.lua` then `python -X utf8 tools/jpdraw.py work/qa/tour`.
 - Page tour: `python -X utf8 tools/debug/pagetour.py build/dk4_en.sfc --out work/qa/pages3` (warp.lua START = script
